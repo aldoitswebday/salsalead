@@ -1,3 +1,5 @@
+import PageAnimations from "@/components/PageAnimations";
+
 const problems = [
   { n: "01", title: "The freeze", text: "The song changes and your mind goes blank." },
   { n: "02", title: "The repeat", text: "Same patterns, every social, every partner." },
@@ -110,11 +112,11 @@ export default function Home() {
         {/* Problems */}
         <section className="sec alt">
           <div className="w">
-            <div className="sec-head">
+            <div className="sec-head" data-anim="head">
               <div className="eb">Sound familiar?</div>
               <h2 className="d h2">You know the moves. It still feels repetitive.</h2>
             </div>
-            <div className="g3">
+            <div className="g3" data-anim="wipe">
               {problems.map((p) => (
                 <div className="prob" key={p.n}>
                   <div className="num" aria-hidden="true">
@@ -131,11 +133,11 @@ export default function Home() {
         {/* Inside Vol. 1 */}
         <section className="sec">
           <div className="w">
-            <div className="sec-head">
+            <div className="sec-head" data-anim="head">
               <div className="eb">Inside Vol. 1</div>
               <h2 className="d h2">12 combos in 3 sets.</h2>
             </div>
-            <div className="g3">
+            <div className="g3" data-anim="rise">
               {sets.map((s) => (
                 <div className="set" key={s.name}>
                   <h3 className="d set-title">{s.name}</h3>
@@ -155,12 +157,12 @@ export default function Home() {
         {/* Lesson format */}
         <section className="sec-sm alt">
           <div className="w">
-            <div className="sec-head">
+            <div className="sec-head" data-anim="head">
               <h2 className="d h2" style={{ marginTop: 0 }}>
                 Every lesson, four steps.
               </h2>
             </div>
-            <div className="g4">
+            <div className="g4" data-anim="fade">
               {steps.map((s) => (
                 <div className="step" key={s.title}>
                   <h3 className="d">{s.title}</h3>
@@ -173,7 +175,7 @@ export default function Home() {
 
         {/* Offer */}
         <section className="sec" id="offer">
-          <div className="w g2 offer">
+          <div className="w g2 offer" data-anim="zoom">
             <div className="card card-price">
               <span className="badge">FOUNDING PRICE</span>
               <div className="mut">Salsa Lead · Vol. 1</div>
@@ -225,12 +227,12 @@ export default function Home() {
         {/* Testimonials */}
         <section className="sec-sm alt">
           <div className="w">
-            <div className="sec-head">
+            <div className="sec-head" data-anim="head">
               <h2 className="d h2" style={{ marginTop: 0 }}>
                 What dancers say.
               </h2>
             </div>
-            <div className="g3">
+            <div className="g3" data-anim="soft">
               <div className="q">[Testimonial · name, city]</div>
               <div className="q">[Testimonial · name, city]</div>
               <div className="q">[Testimonial · name, city]</div>
@@ -241,8 +243,8 @@ export default function Home() {
         {/* Teacher */}
         <section className="sec">
           <div className="w g2">
-            <div className="ph photo">[Your photo, dancing]</div>
-            <div className="teacher-copy">
+            <div className="ph photo" data-anim="curtain">[Your photo, dancing]</div>
+            <div className="teacher-copy" data-anim="side">
               <div className="eb">Your teacher</div>
               <h2 className="d h2">Hi, I’m [Your name].</h2>
               <p className="mut">
@@ -255,7 +257,7 @@ export default function Home() {
         {/* FAQ */}
         <section className="sec-sm alt">
           <div className="w w-narrow">
-            <div className="sec-head">
+            <div className="sec-head" data-anim="head">
               <h2 className="d h2" style={{ marginTop: 0 }}>
                 Quick questions.
               </h2>
@@ -278,6 +280,8 @@ export default function Home() {
           <a href="#">Terms</a>
         </nav>
       </footer>
+
+      <PageAnimations />
     </div>
   );
 }

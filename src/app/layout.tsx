@@ -27,9 +27,22 @@ export const viewport: Viewport = {
   themeColor: "#110e0c",
 };
 
+const animBootScript = `document.documentElement.classList.add("js-anim");setTimeout(function(){if(!window.__animReady)document.documentElement.classList.remove("js-anim")},4000);`;
+
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${inter.variable} ${display.variable} antialiased`}>
+    // suppressHydrationWarning: the inline script below adds a class to <html>
+    // before React hydrates.
+    <html
+      lang="en"
+      className={`${inter.variable} ${display.variable} antialiased`}
+      suppressHydrationWarning
+    >
+      <head>
+        {/* Hide animated elements before first paint (see globals.css). If GSAP
+            hasn't started after 4s, show everything anyway. */}
+        <script dangerouslySetInnerHTML={{ __html: animBootScript }} />
+      </head>
       <body>{children}</body>
     </html>
   );

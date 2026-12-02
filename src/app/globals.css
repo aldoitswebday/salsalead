@@ -76,6 +76,21 @@ body {
   outline-offset: 3px;
 }
 
+/* ---------- GSAP animation start state ----------
+   Hides elements animated by src/components/PageAnimations.tsx for the first
+   paint, before GSAP loads and sets their start state itself. Only applies
+   when JS is running (js-anim is set by an inline script in layout.tsx) and
+   the user hasn't asked for reduced motion. */
+@media (prefers-reduced-motion: no-preference) {
+  .js-anim .hdr,
+  .js-anim .hero-copy > *,
+  .js-anim .hero .video,
+  .js-anim .badge,
+  .js-anim [data-anim] {
+    visibility: hidden;
+  }
+}
+
 /* ---------- Layout primitives ---------- */
 
 .w {
