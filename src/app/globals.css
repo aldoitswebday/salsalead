@@ -822,3 +822,35 @@ body {
     font-size: 64px;
   }
 }
+
+/* ---------- Free-combo signup states ---------- */
+
+.pg .btn:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+.form-msg {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.45;
+}
+.form-msg:empty {
+  display: none;
+}
+.form-msg.err {
+  color: #ff9b80;
+}
+.form-msg.ok {
+  color: var(--ink);
+  background: var(--bg);
+  border: 1px solid var(--accent);
+  border-radius: 14px;
+  padding: 16px 18px;
+}
+.hp {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  opacity: 0;
+}

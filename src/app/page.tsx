@@ -1,3 +1,4 @@
+import FreeComboForm from "@/components/FreeComboForm";
 import PageAnimations from "@/components/PageAnimations";
 
 const problems = [
@@ -203,23 +204,7 @@ export default function Home() {
               <div className="eb">Not sure yet?</div>
               <h3 className="d">Get one combo free.</h3>
               <p className="mut">See how the lessons work first.</p>
-              <div className="free-form">
-                <label htmlFor="em" className="sr-only-label">
-                  Your email
-                </label>
-                <input
-                  id="em"
-                  className="input"
-                  type="email"
-                  inputMode="email"
-                  autoComplete="email"
-                  placeholder="you@email.com"
-                />
-                {/* TODO: connect to an email provider */}
-                <button type="button" className="btn g block">
-                  Send me the free combo
-                </button>
-              </div>
+              <FreeComboForm />
             </div>
           </div>
         </section>
